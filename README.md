@@ -57,4 +57,6 @@ This repository holds no competition data. The model files were trained on data 
 
 ## Licence
 
-Not chosen yet.
+The code in this repository is under the MIT License (see `LICENSE`).
+
+`docs/backbone.bin` and `docs/backbone.json` hold the public MobileNetV2 ImageNet weights that ship with Keras, converted for the browser. They stay under their original terms.
