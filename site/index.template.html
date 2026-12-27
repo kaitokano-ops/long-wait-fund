@@ -176,13 +176,14 @@ const cost = () => ({ dog: +$('#cDog').value || 6, cat: +$('#cCat').value || 4 }
 const store = { get: () => { try { return JSON.parse(localStorage.getItem('lwf') || '{}'); } catch (e) { return {}; } },
                 set: v => { try { localStorage.setItem('lwf', JSON.stringify(v)); } catch (e) {} } };
 let raised = store.get();
+const ageLabel = p => p.age < 12 ? p.age + ' months' : Math.round(p.age / 12) + (Math.round(p.age / 12) === 1 ? ' year' : ' years');
 
 function renderPets() {
   const rows = PETS.map(p => Object.assign({ a: assess(M, p, cost()) }, p)).sort((x, y) => y.a.days - x.a.days);
   $('#pets').innerHTML = rows.map(p => {
     const got = (raised[p.id] || 0) + p.seed, goal = Math.max(p.a.goal, 5), pct = Math.min(100, Math.round(100 * got / goal));
     return `<div class="card"><div class="pet"><div class="face">${p.type === 1 ? '🐶' : '🐱'}</div><div><h3>${p.name}</h3>
-      <small>${p.type === 1 ? 'Dog' : 'Cat'}, ${p.age < 12 ? p.age + ' months' : Math.round(p.age / 12) + ' years'}, ${p.photos} photo${p.photos === 1 ? '' : 's'}</small></div></div>
+      <small>${p.type === 1 ? 'Dog' : 'Cat'}, ${ageLabel(p)}, ${p.photos} photo${p.photos === 1 ? '' : 's'}</small></div></div>
       <p class="why">Expected wait <b>${Math.round(p.a.days)} days</b>. ${Math.round(p.a.longWait * 100)}% chance of still waiting after 100 days.</p>
       <div class="bar"><i style="width:${pct}%"></i></div>
       <div class="row"><span>RM ${Math.round(got * 100) / 100} raised</span><span>goal RM ${goal}</span></div>
@@ -224,7 +225,6 @@ const fstore = { get: () => { try { return JSON.parse(localStorage.getItem('lwf_
                  set: v => { try { localStorage.setItem('lwf_free', JSON.stringify(v)); } catch (e) {} } };
 let fs = fstore.get();
 if (fs.day !== today()) fs = { day: today(), pets: {}, n: 0, used: fs.used || 0 };
-const ageLabel = p => p.age < 12 ? p.age + ' months' : Math.round(p.age / 12) + (Math.round(p.age / 12) === 1 ? ' year' : ' years');
 function renderFree() {
   const left = Math.max(0, B.pool - (fs.used || 0));
   $('#perVisit').textContent = B.per_visit.toFixed(2);

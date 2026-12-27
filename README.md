@@ -10,6 +10,8 @@ It has three parts, all on one static page (`docs/index.html`):
 
 Every model runs in the visitor's browser. There is no server.
 
+Demo: https://kaitokano-ops.github.io/long-wait-fund/
+
 The pets in the demo are invented, and the payments and the sponsor are simulated. The models are trained on real PetFinder data.
 
 ## Models
@@ -17,7 +19,7 @@ The pets in the demo are invented, and the payments and the sponsor are simulate
 | Model | Data | Result (5-fold cross-validation) |
 |---|---|---|
 | Wait model: gradient-boosted trees on 16 form fields | 14,993 listings, PetFinder.my Adoption Prediction | QWK 0.272 (logistic regression 0.147); AUC for "not adopted within 100 days" 0.767 (0.659) |
-| Photo score: frozen MobileNetV2 features and ridge regression | 9,912 photos, PetFinder.my Pawpularity Contest | RMSE 18.71 (20.59 for the average score); rank correlation 0.37 |
+| Photo score: frozen MobileNetV2 features and ridge regression | 9,912 photos, PetFinder.my Pawpularity Contest | RMSE 18.71 (20.59 for the average score); rank correlation 0.36 |
 | Visit check: five-number logistic score | Simulated sessions only | Not tested on real traffic |
 
 ## Layout
