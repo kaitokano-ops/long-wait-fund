@@ -1,0 +1,11 @@
+{
+  "name": "long-wait-fund",
+  "private": true,
+  "description": "Static fundraising page with in-browser models; the dependency is only needed for tests/test_photo.js",
+  "scripts": {
+    "test": "node tests/check_page.js docs/index.html && node tests/test_free.js models/bot_filter.json"
+  },
+  "devDependencies": {
+    "@tensorflow/tfjs": "4.22.0"
+  }
+}
